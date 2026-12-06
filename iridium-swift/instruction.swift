@@ -24,7 +24,7 @@ enum Opcode: UInt8, Equatable {
     case gt
     case jmpe
     //case nop
-    //case aloc
+    case aloc
     //case inc
     //case dec
     //case djmpe
@@ -52,7 +52,7 @@ extension Opcode {
         case "gt": self = .gt
         case "jmpe": self = .jmpe
         //case "nop": self = .nop
-        //case "aloc": self = .aloc
+        case "aloc": self = .aloc
         //case "inc": self = .inc
         //case "dec": self = .dec
         //case "djmpe": self = .djmpe

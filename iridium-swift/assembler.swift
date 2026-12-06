@@ -119,8 +119,8 @@ enum AssemblerInstruction {
                 let converted = UInt16(value)
                 let byte1 = converted
                 let byte2 = converted >> 8
-                results.append(UInt8(byte2))
-                results.append(UInt8(byte1))
+                results.append(UInt8(truncatingIfNeeded: byte2))
+                results.append(UInt8(truncatingIfNeeded: byte1))
             case .opcode(_):
                 fatalError("Opcode found in operand field")
             }

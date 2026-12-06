@@ -10,6 +10,7 @@ struct VM {
     var registers = RegisterSet()
     var pc = 0
     var program: [UInt8] = []
+    var heap: [UInt8] = []
     var remainder: UInt32 = 0
     var equalFlag = false
     
@@ -80,6 +81,13 @@ struct VM {
             if equalFlag {
                 let target = registers[next8Bits()]
                 pc = Int(target)
+            }
+            
+        case .aloc:
+            let register = next8Bits()
+            let bytes = registers[register]
+            for _ in 0..<bytes {
+                heap.append(0)
             }
             
         case .jmp:
